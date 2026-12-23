@@ -20,9 +20,6 @@ An AutoTotem but with the ability to throw xp bottles from your offhand to mend,
 ### Death Sounds
 Plays a configurable sound upon a player dying in your render distance
 
-### Log Stripper
-Automatically places strips and breaks a log all in one module
-
 ### Mass Insta Mine  
 Abuses the packet limit to mine 50+ blocks a second in 1 tick  
 
