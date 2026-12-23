@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.Quinn.addon.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BetterTabPlusMixin",
+    "NametagsPlusMixin",
+    "AutoRegearScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "quinnaddon",
+  "version": "${version}",
+  "name": "QuinnAddon",
+  "description": "A addon For Ultility and Pvp Related Features Designed for 6b6t",
+  "authors": [
+    "Quinnnn_n"
+  ],
+  "contact": {
+    "sources": "https://github.com/quinn/QuinnAddon"
+  },
+  "icon": "assets/quinnaddon/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "com.Quinn.addon.QuinnAddon"
+    ],
+    "main": [
+      "com.Quinn.addon.SoundRegistry"
+    ]
+  },
+  "mixins": [
+    "QuinnAddon.mixins.json"
+  ],
+  "custom": {
+    "meteor-client:color": "225,25,25",
+    "modmenu": {
+      "parent": {
+        "id": "meteor-client"
+      }
+    }
+  },
+  "depends": {
+    "java": ">=25",
+    "minecraft": "~${mc_version}",
+    "meteor-client": "*"
+  }
+}

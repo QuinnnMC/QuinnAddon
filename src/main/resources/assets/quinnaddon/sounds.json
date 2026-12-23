@@ -1,0 +1,12 @@
+{
+  "metal_pipe": {
+    "sounds": [
+      "quinnaddon:metal_pipe"
+    ]
+  },
+  "vine_boom": {
+    "sounds": [
+      "quinnaddon:vine_boom"
+    ]
+  }
+}
