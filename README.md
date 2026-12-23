@@ -2,10 +2,10 @@
 
 ## Modules
 
-### Updated Speed Module  
+### Speed++
 Made best for the anticheat
 
-### Updated Liquid Filler module  
+### LiquidFiller+
 Added some needed features missing from the basic LiquidFiller module 
 
 ### AutoWeb+  
