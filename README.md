@@ -23,6 +23,12 @@ Plays a configurable sound upon a player dying in your render distance
 ### Speedmine
 Packet mining with silent swap, two blocks at once, a queue, rebreak and auto mine. Ported from [THM Addons](https://github.com/Magnus-Krill/THM-Addons)
 
+### Auto Accept
+Accepts teleport requests from friends, a whitelist, or everyone but a blacklist
+
+### Inventory Cleaner
+Throws away the items you pick as they pile up
+
 ### Mass Insta Mine  
 Abuses the packet limit to mine 50+ blocks a second in 1 tick  
 
