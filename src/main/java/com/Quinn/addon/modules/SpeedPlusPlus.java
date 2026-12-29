@@ -1001,6 +1001,9 @@ public class SpeedPlusPlus extends Module {
             return -1.0;
         }
 
+        // Don't slow down elytra flight.
+        if (mc.player.isFallFlying()) return -1.0;
+
         if (isInOrAboveLava()) {
             return lavaSpeed.get();
         }
