@@ -326,6 +326,10 @@ public class AutoTotemPlus extends Module {
 
     private int xpInventorySlot = -1;
     private boolean xpSwapPending;
+    private int xpSwapTicks;
+
+    // A swap that has not arrived after this many ticks was undone by the server.
+    private static final int SWAP_TIMEOUT_TICKS = 10;
 
     private boolean totemSwapPending;
     private int totemInventorySlot = -1;
@@ -349,6 +353,7 @@ public class AutoTotemPlus extends Module {
 
     private boolean wasPearlKeyPressed;
     private boolean pearlSwapPending;
+    private int pearlSwapTicks;
     private boolean pearlThrowPending;
     private int pearlInventorySlot = -1;
 
@@ -495,7 +500,8 @@ public class AutoTotemPlus extends Module {
                     mc.player.getOffhandItem().isEmpty() && findTotemInInventory() != -1;
 
                 if (totemPopped || offhandEmptyWithTotemAvailable) {
-                    mc.gui.setScreen(null);
+                    // Also tells the server that the container is closed.
+                    mc.player.closeContainer();
                 }
             }
 
@@ -602,7 +608,9 @@ public class AutoTotemPlus extends Module {
         }
 
         if (xpSwapPending) {
-            return;
+            if (++xpSwapTicks <= SWAP_TIMEOUT_TICKS) return;
+            xpSwapPending = false;
+            xpInventorySlot = -1;
         }
 
         // ========================================================
@@ -636,7 +644,8 @@ public class AutoTotemPlus extends Module {
         // TOTEM
         // ========================================================
 
-        if (!rightClicking) {
+        // An empty offhand is refilled even while right click is held (eating, bow, building).
+        if (!rightClicking || mc.player.getOffhandItem().isEmpty()) {
             handleTotemMode();
         }
     }
@@ -863,6 +872,7 @@ public class AutoTotemPlus extends Module {
 
         if (swapSlotWithOffhand(pearlInventorySlot)) {
             pearlSwapPending = true;
+            pearlSwapTicks = 0;
         }
     }
 
@@ -882,6 +892,9 @@ public class AutoTotemPlus extends Module {
             if (isEnderPearl(mc.player.getOffhandItem())) {
                 pearlSwapPending = false;
                 throwPearlFromOffhand();
+            } else if (++pearlSwapTicks > SWAP_TIMEOUT_TICKS) {
+                pearlSwapPending = false;
+                pearlInventorySlot = -1;
             }
 
             return;
@@ -1290,6 +1303,7 @@ public class AutoTotemPlus extends Module {
 
         if (swapSlotWithOffhand(xpInventorySlot)) {
             xpSwapPending = true;
+            xpSwapTicks = 0;
         }
     }
 
