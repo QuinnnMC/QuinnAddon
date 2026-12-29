@@ -5,7 +5,11 @@
   "client": [
     "BetterTabPlusMixin",
     "NametagsPlusMixin",
-    "AutoRegearScreenMixin"
+    "AutoRegearScreenMixin",
+    "ClientLevelAccessor",
+    "ClientLevelMixin",
+    "MultiPlayerGameModeAccessor",
+    "ServerboundMovePlayerPacketAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

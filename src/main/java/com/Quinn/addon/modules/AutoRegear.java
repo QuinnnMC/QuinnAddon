@@ -24,6 +24,7 @@ import meteordevelopment.orbit.EventHandler;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -48,6 +49,10 @@ public class AutoRegear extends Module {
     private static String[] savedLayout;
     private static ItemStack[] savedStacks;
     private static JsonArray persistedStackData;
+
+    // The registries that savedStacks belong to. The server sends new ones on every join, and
+    // enchantments from two different joins are never equal, so the stacks are decoded again then.
+    private static RegistryAccess savedStacksRegistries;
 
     private static final Path SAVE_FILE = FabricLoader.getInstance()
         .getConfigDir()
@@ -211,6 +216,7 @@ public class AutoRegear extends Module {
                 : mc.level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
 
             if (savedStacks != null && ops != null) {
+                savedStacksRegistries = mc.level.registryAccess();
                 for (ItemStack stack : savedStacks) {
                     if (stack == null || stack.isEmpty()) {
                         stacksJson.add(JsonNull.INSTANCE);
@@ -228,6 +234,7 @@ public class AutoRegear extends Module {
             }
 
             root.add("stacks", stacksJson);
+            persistedStackData = stacksJson;
 
             try (var writer = Files.newBufferedWriter(SAVE_FILE)) {
                 new com.google.gson.GsonBuilder()
@@ -242,9 +249,8 @@ public class AutoRegear extends Module {
     }
 
     private void decodePersistedStacksIfPossible() {
-        if (savedStacks != null
-            || persistedStackData == null
-            || mc.level == null) return;
+        if (persistedStackData == null || mc.level == null) return;
+        if (savedStacks != null && savedStacksRegistries == mc.level.registryAccess()) return;
 
         ItemStack[] decoded = new ItemStack[persistedStackData.size()];
 
@@ -265,6 +271,7 @@ public class AutoRegear extends Module {
         }
 
         savedStacks = decoded;
+        savedStacksRegistries = mc.level.registryAccess();
     }
 
     public static void setSavedLayout(String[] layout) {
@@ -790,6 +797,7 @@ public class AutoRegear extends Module {
 
         for (int slotIndex : playerSlots) {
             if (slotIndex == targetSlot) continue;
+            if (isAlreadyRight(menu, slotIndex)) continue;
 
             ItemStack stack = menu.getSlot(slotIndex).getItem();
 
@@ -800,6 +808,19 @@ public class AutoRegear extends Module {
         }
 
         return -1;
+    }
+
+    // Don't empty a slot that already holds what was saved for it.
+    private boolean isAlreadyRight(AbstractContainerMenu menu, int slotIndex) {
+        for (int saved = 0; saved < Math.min(41, savedLayout.length); saved++) {
+            if (menuSlotForSavedIndex(menu, saved) != slotIndex) continue;
+
+            String wanted = savedLayout[saved];
+            return wanted != null && !wanted.isEmpty()
+                && matchesWanted(menu.getSlot(slotIndex).getItem(), wanted, getSavedStack(saved));
+        }
+
+        return false;
     }
 
     private boolean matches(ItemStack stack, String id) {

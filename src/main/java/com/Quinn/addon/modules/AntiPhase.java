@@ -302,12 +302,6 @@ public class AntiPhase extends Module {
             return;
         }
 
-        targets.sort(
-            Comparator.comparingDouble(
-                player -> mc.player.distanceToSqr(player)
-            )
-        );
-
         // --------------------------------------------------------
         // FIND BLOCK
         // --------------------------------------------------------
@@ -459,7 +453,8 @@ public class AntiPhase extends Module {
             blockItem,
             rotate.get(),
             rotate.get() ? 50 : 0,
-            false, true, false
+            // Scaffolding has no collision for the server's check, but Meteor's check sees the player in it.
+            false, placeMode.get() != PlaceMode.Scaffolding, false
         );
 
         if (placed) {

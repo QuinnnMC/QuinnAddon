@@ -21,14 +21,13 @@ import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.meteorclient.utils.world.BlockUtils;
 import meteordevelopment.orbit.EventHandler;
 
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.network.protocol.game.ServerboundSwingPacket;
-import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
@@ -363,22 +362,8 @@ public class LiquidFillerPlus extends Module {
                 continue;
             }
 
-            boolean swappedSilently = false;
-            int originalSlot = mc.player.getInventory().getSelectedSlot();
-            if (silentSwap.get() && blockItem.slot() >= 0 && blockItem.slot() < 9 && blockItem.slot() != originalSlot && mc.getConnection() != null) {
-                // Change the server's selected hotbar slot without changing the local selected slot.
-                mc.getConnection().send(new ServerboundSetCarriedItemPacket(blockItem.slot()));
-                swappedSilently = true;
-            }
-
-            boolean success;
-            try {
-                success = BlockUtils.place(pos, blockItem, rotate.get(), 0, true, false, false);
-            } finally {
-                if (swappedSilently && mc.getConnection() != null) {
-                    mc.getConnection().send(new ServerboundSetCarriedItemPacket(originalSlot));
-                }
-            }
+            // Meteor swaps back after placing, also when the placement waits for a rotation.
+            boolean success = BlockUtils.place(pos, blockItem, rotate.get(), 0, true, false, silentSwap.get());
 
             if (success) {
                 swingAfterPlace();
@@ -491,15 +476,16 @@ public class LiquidFillerPlus extends Module {
 
     private boolean isCorrectLiquid(BlockState state) {
         return switch (liquidMode.get()) {
+            // The tags also contain flowing water and lava.
             case Water ->
-                state.getFluidState().is(Fluids.WATER);
+                state.getFluidState().is(FluidTags.WATER);
 
             case Lava ->
-                state.getFluidState().is(Fluids.LAVA);
+                state.getFluidState().is(FluidTags.LAVA);
 
             case Both ->
-                state.getFluidState().is(Fluids.WATER)
-                    || state.getFluidState().is(Fluids.LAVA);
+                state.getFluidState().is(FluidTags.WATER)
+                    || state.getFluidState().is(FluidTags.LAVA);
         };
     }
 

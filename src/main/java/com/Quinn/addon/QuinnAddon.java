@@ -5,6 +5,7 @@ import com.Quinn.addon.commands.EnemyCommand;
 import com.Quinn.addon.commands.InvSaveCommand;
 import com.Quinn.addon.commands.EnemyNotifier;
 import meteordevelopment.meteorclient.commands.Commands;
+import com.Quinn.addon.modules.AutoAccept;
 import com.Quinn.addon.modules.AutoTotemPlus;
 import com.Quinn.addon.modules.AutoRegear;
 import com.Quinn.addon.modules.AutoWebPlus;
@@ -12,10 +13,12 @@ import com.Quinn.addon.modules.BetterTabPlus;
 import com.Quinn.addon.themes.QuinnnGuiTheme;
 import meteordevelopment.meteorclient.gui.GuiThemes;
 import com.Quinn.addon.modules.DeathSounds;
+import com.Quinn.addon.modules.InventoryCleaner;
 import com.Quinn.addon.modules.LiquidFillerPlus;
 import com.Quinn.addon.modules.MassInstaMine;
 import com.Quinn.addon.modules.NametagsPlus;
 import com.Quinn.addon.modules.SpeedPlusPlus;
+import com.Quinn.addon.modules.Speedmine;
 
 import meteordevelopment.meteorclient.addons.GithubRepo;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
@@ -46,6 +49,9 @@ public class QuinnAddon extends MeteorAddon {
         modules.add(new MassInstaMine());
         modules.add(new NametagsPlus());
         modules.add(new SpeedPlusPlus());
+        modules.add(new Speedmine());
+        modules.add(new AutoAccept());
+        modules.add(new InventoryCleaner());
     }
 
     @Override
