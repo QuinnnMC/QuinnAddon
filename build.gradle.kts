@@ -40,6 +40,9 @@ loom {
     }
 }
 
+// The old 1.21.11 code stays in the repo, but it doesn't compile on 26.2.
+sourceSets["main"].java.exclude("com/example/**")
+
 java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(25))
