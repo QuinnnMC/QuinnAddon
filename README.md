@@ -20,6 +20,9 @@ An AutoTotem but with the ability to throw xp bottles from your offhand to mend,
 ### Death Sounds
 Plays a configurable sound upon a player dying in your render distance
 
+### Speedmine
+Packet mining with silent swap, two blocks at once, a queue, rebreak and auto mine. Ported from [THM Addons](https://github.com/Magnus-Krill/THM-Addons)
+
 ### Mass Insta Mine  
 Abuses the packet limit to mine 50+ blocks a second in 1 tick  
 

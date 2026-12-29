@@ -16,6 +16,7 @@ import com.Quinn.addon.modules.LiquidFillerPlus;
 import com.Quinn.addon.modules.MassInstaMine;
 import com.Quinn.addon.modules.NametagsPlus;
 import com.Quinn.addon.modules.SpeedPlusPlus;
+import com.Quinn.addon.modules.Speedmine;
 
 import meteordevelopment.meteorclient.addons.GithubRepo;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
@@ -46,6 +47,7 @@ public class QuinnAddon extends MeteorAddon {
         modules.add(new MassInstaMine());
         modules.add(new NametagsPlus());
         modules.add(new SpeedPlusPlus());
+        modules.add(new Speedmine());
     }
 
     @Override
